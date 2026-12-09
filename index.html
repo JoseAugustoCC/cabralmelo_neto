@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>João Cabral de Melo Neto · Poesia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --stone: #f3eee4;
+  --paper: #fbf8f2;
+  --ink: #1c1a17;
+  --ink-soft: #5a554c;
+  --ochre: #b5651d;
+  --ochre-dark: #8a4a12;
+  --line: #d9d0bf;
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "Inter", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.65; }
+a { color: inherit; }
+
+nav {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 6vw; background: rgba(251, 248, 242, 0.92);
+  backdrop-filter: blur(6px); border-bottom: 1px solid var(--line);
+}
+nav .mark { font-family: var(--serif); font-weight: 800; letter-spacing: 0.02em; text-decoration: none; }
+nav ul { display: flex; gap: 1.8rem; list-style: none; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.12em; }
+nav ul a { text-decoration: none; color: var(--ink-soft); transition: color .2s; }
+nav ul a:hover { color: var(--ochre); }
+
+header.hero {
+  min-height: 92vh; display: grid; grid-template-columns: 1.2fr 1fr; align-items: center;
+  gap: 4vw; padding: 6vh 6vw; background: var(--stone); position: relative; overflow: hidden;
+}
+.hero .eyebrow { font-size: 0.8rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--ochre); margin-bottom: 1.5rem; }
+.hero h1 { font-family: var(--serif); font-weight: 800; font-size: clamp(3rem, 7vw, 6.5rem); line-height: 0.95; letter-spacing: -0.02em; }
+.hero h1 span { display: block; font-weight: 300; font-style: italic; color: var(--ink-soft); }
+.hero p.lead { margin-top: 2rem; max-width: 34rem; font-size: 1.1rem; color: var(--ink-soft); }
+.hero .cta { display: inline-block; margin-top: 2.5rem; padding: 0.9rem 1.8rem; background: var(--ink); color: var(--paper); text-decoration: none; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; transition: background .2s; }
+.hero .cta:hover { background: var(--ochre); }
+.portrait { position: relative; justify-self: end; width: min(100%, 520px); }
+.portrait::before {
+  content: ""; position: absolute; top: 18px; left: 18px; right: -18px; bottom: -18px;
+  background: var(--ochre);
+}
+.portrait .frame { position: relative; overflow: hidden; }
+.portrait .frame::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(160deg, rgba(20, 18, 15, 0.92) 0%, rgba(20, 18, 15, 0.7) 32%, rgba(20, 18, 15, 0) 58%);
+}
+.portrait img {
+  display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 70% 55%;
+  filter: grayscale(1) contrast(1.05);
+}
+.portrait blockquote {
+  position: absolute; z-index: 1; top: 2.2rem; left: 2.2rem; max-width: 52%;
+  padding-left: 1.2rem; border-left: 3px solid var(--ochre); color: var(--paper);
+  font-family: var(--serif); font-size: clamp(1.1rem, 1.6vw, 1.4rem); font-weight: 300; line-height: 1.4;
+}
+.portrait blockquote cite { display: block; margin-top: 1rem; font-family: var(--sans); font-style: normal; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: #d9d0bf; }
+.portrait figcaption {
+  position: absolute; top: 0; right: -2.2rem; writing-mode: vertical-rl;
+  font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-soft);
+}
+
+section { padding: 14vh 6vw; }
+.section-head { display: flex; align-items: baseline; gap: 1.5rem; margin-bottom: 4rem; }
+.section-head .num { font-family: var(--serif); color: var(--ochre); font-size: 1rem; }
+.section-head h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing: -0.01em; }
+
+#sobre .grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 6vw; }
+#sobre .intro { font-family: var(--serif); font-size: 1.5rem; font-weight: 300; line-height: 1.45; }
+#sobre .body p + p { margin-top: 1.2rem; }
+#sobre .body p { color: var(--ink-soft); }
+
+.timeline { margin-top: 6rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); border-top: 1px solid var(--ink); }
+.timeline div { padding: 1.5rem 1.2rem 0 0; }
+.timeline strong { display: block; font-family: var(--serif); font-size: 1.8rem; font-weight: 600; color: var(--ochre); }
+.timeline span { font-size: 0.9rem; color: var(--ink-soft); }
+
+#livros { background: var(--ink); color: var(--paper); }
+#livros .section-head h2 { color: var(--paper); }
+#livros .filters { display: flex; gap: 0.8rem; margin-bottom: 3rem; flex-wrap: wrap; }
+#livros .filters button {
+  background: none; border: 1px solid #4a463f; color: #cfc8ba; padding: 0.5rem 1.1rem;
+  font-family: var(--sans); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: all .2s;
+}
+#livros .filters button.active, #livros .filters button:hover { border-color: var(--ochre); color: var(--paper); background: var(--ochre); }
+.books { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+.book {
+  border: 1px solid #3a3630; padding: 2rem 1.8rem; min-height: 260px; display: flex; flex-direction: column;
+  transition: transform .3s, border-color .3s; background: #24211d;
+}
+.book:hover { transform: translateY(-6px); border-color: var(--ochre); }
+.book .year { font-size: 0.8rem; letter-spacing: 0.2em; color: var(--ochre); }
+.book h3 { font-family: var(--serif); font-weight: 600; font-size: 1.6rem; line-height: 1.15; margin: 0.8rem 0 1rem; }
+.book p { font-size: 0.95rem; color: #b9b2a4; flex: 1; }
+.book .tag { margin-top: 1.4rem; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: #8d867a; }
+.book.hidden { display: none; }
+
+#poetica .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 3rem; }
+#poetica h3 { font-family: var(--serif); font-size: 1.4rem; font-weight: 600; margin-bottom: 0.8rem; }
+#poetica h3::before { content: ""; display: block; width: 2.5rem; height: 3px; background: var(--ochre); margin-bottom: 1.2rem; }
+#poetica p { color: var(--ink-soft); }
+.pull { margin-top: 6rem; text-align: center; font-family: var(--serif); font-weight: 300; font-style: italic; font-size: clamp(1.6rem, 3vw, 2.6rem); line-height: 1.3; max-width: 50rem; margin-left: auto; margin-right: auto; }
+.pull cite { display: block; margin-top: 1.2rem; font-style: normal; font-family: var(--sans); font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-soft); }
+
+#quiz { background: var(--stone); }
+.quiz-box { max-width: 44rem; margin: 0 auto; background: var(--paper); border: 1px solid var(--line); padding: 3rem; }
+.quiz-progress { height: 4px; background: var(--line); margin-bottom: 2rem; }
+.quiz-progress div { height: 100%; background: var(--ochre); width: 0; transition: width .4s; }
+.quiz-step { font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-soft); }
+.quiz-question { font-family: var(--serif); font-size: 1.6rem; font-weight: 600; line-height: 1.3; margin: 0.8rem 0 2rem; }
+.options { display: grid; gap: 0.8rem; }
+.options button {
+  text-align: left; padding: 1rem 1.2rem; background: none; border: 1px solid var(--line);
+  font-family: var(--sans); font-size: 1rem; color: var(--ink); cursor: pointer; transition: all .2s;
+}
+.options button:hover:not(:disabled) { border-color: var(--ink); background: var(--stone); }
+.options button.correct { border-color: #3f7a3a; background: #e5f0e1; }
+.options button.wrong { border-color: #a83a2a; background: #f6e2dc; }
+.options button:disabled { cursor: default; }
+.feedback { margin-top: 1.5rem; min-height: 3rem; color: var(--ink-soft); font-size: 0.95rem; }
+.quiz-next { margin-top: 1rem; padding: 0.8rem 1.6rem; background: var(--ink); color: var(--paper); border: none; font-family: var(--sans); letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.8rem; cursor: pointer; visibility: hidden; }
+.quiz-next:hover { background: var(--ochre); }
+.quiz-result { text-align: center; }
+.quiz-result .score { font-family: var(--serif); font-size: 5rem; font-weight: 800; color: var(--ochre); line-height: 1; }
+.quiz-result p { margin: 1rem 0 2rem; color: var(--ink-soft); }
+
+footer { padding: 10vh 6vw 6vh; background: var(--ink); color: #b9b2a4; }
+footer .sign { font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.6rem); color: var(--paper); font-weight: 300; font-style: italic; max-width: 40rem; }
+footer .meta { margin-top: 4rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; border-top: 1px solid #3a3630; padding-top: 1.5rem; }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+@media (max-width: 820px) {
+  header.hero, #sobre .grid { grid-template-columns: 1fr; }
+  nav ul { display: none; }
+  .portrait { justify-self: center; }
+  .portrait figcaption { display: none; }
+  .quiz-box { padding: 2rem 1.4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="mark" href="#inicio">J. C. M. N.</a>
+  <ul>
+    <li><a href="#sobre">Sobre mim</a></li>
+    <li><a href="#livros">Livros</a></li>
+    <li><a href="#poetica">Poética</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="inicio">
+  <div>
+    <p class="eyebrow">Poeta · Recife, 1920</p>
+    <h1>João Cabral<span>de Melo Neto</span></h1>
+    <p class="lead">Faço poesia como quem constrói: com régua, esquadro e pedra. Desconfio da inspiração e confio no trabalho. Aqui está o que construí em quase sessenta anos de ofício.</p>
+    <a class="cta" href="#livros">Ver a obra</a>
+  </div>
+  <figure class="portrait">
+    <div class="frame">
+      <img src="assets/joao-cabral-1970.jpg" alt="Retrato de João Cabral de Melo Neto de perfil, em 1970">
+      <blockquote>
+        Um galo sozinho não tece uma manhã:<br>ele precisará sempre de outros galos.
+        <cite>Tecendo a Manhã · A Educação pela Pedra, 1966</cite>
+      </blockquote>
+    </div>
+    <figcaption>1970 · Arquivo Nacional</figcaption>
+  </figure>
+</header>
+
+<section id="sobre">
+  <div class="section-head reveal"><span class="num">01</span><h2>Sobre mim</h2></div>
+  <div class="grid">
+    <p class="intro reveal">Nasci no Recife, em 1920, e passei a infância entre engenhos de açúcar de Pernambuco. O Capibaribe, a cana e a seca do sertão nunca saíram da minha poesia.</p>
+    <div class="body reveal">
+      <p>Sou primo de Manuel Bandeira e de Gilberto Freyre, mas cheguei à literatura por um caminho próprio. Em 1942, já no Rio de Janeiro, publiquei <em>Pedra do Sono</em>, meu primeiro livro, ainda tocado pelo surrealismo. Logo percebi que queria outra coisa: uma poesia limpa, exata, construída, mais próxima de Le Corbusier e de Paul Valéry do que dos sonhos.</p>
+      <p>Em 1945 entrei para o Itamaraty. A diplomacia me levou a Barcelona, Londres, Sevilha, Marselha, Madri, Genebra, Berna, Assunção, Dacar, Quito, Tegucigalpa e Porto. Em Barcelona, numa pequena prensa manual, imprimi livros meus e de amigos. A Espanha, sobretudo a Andaluzia, virou minha segunda paisagem.</p>
+      <p>Fui eleito para a Academia Brasileira de Letras em 1968. Recebi o Prêmio Camões em 1990 e o Neustadt em 1992. Nos últimos anos perdi a visão, e com ela a possibilidade de escrever. Morri no Rio de Janeiro em 9 de outubro de 1999.</p>
+    </div>
+  </div>
+  <div class="timeline reveal">
+    <div><strong>1920</strong><span>Nasço no Recife</span></div>
+    <div><strong>1942</strong><span><em>Pedra do Sono</em>, estreia</span></div>
+    <div><strong>1945</strong><span>Entro na carreira diplomática</span></div>
+    <div><strong>1955</strong><span><em>Morte e Vida Severina</em></span></div>
+    <div><strong>1968</strong><span>Academia Brasileira de Letras</span></div>
+    <div><strong>1990</strong><span>Prêmio Camões</span></div>
+    <div><strong>1992</strong><span>Prêmio Neustadt</span></div>
+  </div>
+</section>
+
+<section id="livros">
+  <div class="section-head reveal"><span class="num">02</span><h2>Principais livros</h2></div>
+  <div class="filters reveal">
+    <button class="active" data-filter="all">Todos</button>
+    <button data-filter="construcao">Construção</button>
+    <button data-filter="nordeste">Nordeste</button>
+    <button data-filter="espanha">Espanha</button>
+  </div>
+  <div class="books">
+    <article class="book reveal" data-tag="construcao">
+      <span class="year">1942</span><h3>Pedra do Sono</h3>
+      <p>Minha estreia. Imagens oníricas, ainda à sombra do surrealismo, mas já com o gosto pela palavra concreta.</p>
+      <span class="tag">Construção</span>
+    </article>
+    <article class="book reveal" data-tag="construcao">
+      <span class="year">1945</span><h3>O Engenheiro</h3>
+      <p>O livro em que assumo o poema como projeto: lápis, esquadro, papel. A lucidez como método.</p>
+      <span class="tag">Construção</span>
+    </article>
+    <article class="book reveal" data-tag="construcao">
+      <span class="year">1947</span><h3>Psicologia da Composição</h3>
+      <p>Com a "Fábula de Anfion" e a "Antiode", um acerto de contas com a inspiração e com a poesia "profunda".</p>
+      <span class="tag">Construção</span>
+    </article>
+    <article class="book reveal" data-tag="nordeste">
+      <span class="year">1950</span><h3>O Cão sem Plumas</h3>
+      <p>O Capibaribe atravessa o Recife e a miséria das suas margens. Aqui a realidade social entra de vez no meu verso.</p>
+      <span class="tag">Nordeste</span>
+    </article>
+    <article class="book reveal" data-tag="nordeste">
+      <span class="year">1954</span><h3>O Rio</h3>
+      <p>O próprio Capibaribe fala, da nascente ao mar, contando o que vê pelo caminho.</p>
+      <span class="tag">Nordeste</span>
+    </article>
+    <article class="book reveal" data-tag="nordeste">
+      <span class="year">1955</span><h3>Morte e Vida Severina</h3>
+      <p>Auto de Natal pernambucano. Severino desce do sertão ao Recife e só encontra morte, até que uma vida nasce. Ganhou o palco com música de Chico Buarque.</p>
+      <span class="tag">Nordeste</span>
+    </article>
+    <article class="book reveal" data-tag="construcao">
+      <span class="year">1955</span><h3>Uma Faca só Lâmina</h3>
+      <p>Bala, relógio, faca: imagens de uma ausência que fere e que, por isso mesmo, mantém desperto.</p>
+      <span class="tag">Construção</span>
+    </article>
+    <article class="book reveal" data-tag="espanha">
+      <span class="year">1960</span><h3>Quaderna</h3>
+      <p>Poemas em quadras, entre Pernambuco e Sevilha, com as mulheres e as cidades que me ensinaram a ver.</p>
+      <span class="tag">Espanha</span>
+    </article>
+    <article class="book reveal" data-tag="construcao">
+      <span class="year">1966</span><h3>A Educação pela Pedra</h3>
+      <p>Talvez meu livro mais rigoroso. A pedra como mestra: aprender com ela a dicção, a resistência, a economia.</p>
+      <span class="tag">Construção</span>
+    </article>
+    <article class="book reveal" data-tag="nordeste">
+      <span class="year">1980</span><h3>A Escola das Facas</h3>
+      <p>Volto à infância pernambucana, aos engenhos e ao Recife, com a memória afiada.</p>
+      <span class="tag">Nordeste</span>
+    </article>
+    <article class="book reveal" data-tag="nordeste">
+      <span class="year">1984</span><h3>Auto do Frade</h3>
+      <p>O último dia de Frei Caneca, revolucionário pernambucano, caminhando para a execução em 1825.</p>
+      <span class="tag">Nordeste</span>
+    </article>
+    <article class="book reveal" data-tag="espanha">
+      <span class="year">1989</span><h3>Sevilha Andando</h3>
+      <p>Despedida da cidade que mais amei fora do Brasil, onde a mulher e a cidade se confundem.</p>
+      <span class="tag">Espanha</span>
+    </article>
+  </div>
+</section>
+
+<section id="poetica">
+  <div class="section-head reveal"><span class="num">03</span><h2>Como escrevo</h2></div>
+  <div class="principles">
+    <div class="reveal"><h3>Contra a inspiração</h3><p>O poema não cai do céu. É feito, refeito, cortado. Prefiro o suor do ofício ao transe do poeta.</p></div>
+    <div class="reveal"><h3>A palavra concreta</h3><p>Pedra, faca, cana, rio. Gosto das coisas que se podem tocar. A abstração me cansa; a coisa me ensina.</p></div>
+    <div class="reveal"><h3>Rigor e economia</h3><p>Nada sobra, nada enfeita. Rima toante, métrica medida e nenhum adjetivo que não pague o seu lugar.</p></div>
+    <div class="reveal"><h3>O Nordeste como chão</h3><p>Escrevo do Recife e do sertão porque é de lá que eu venho. A miséria que vi não é tema: é matéria.</p></div>
+  </div>
+  <p class="pull reveal">O meu nome é Severino,<br>como não tenho outro de pia.<cite>Morte e Vida Severina, 1955</cite></p>
+</section>
+
+<section id="quiz">
+  <div class="section-head reveal"><span class="num">04</span><h2>Quanto você me conhece?</h2></div>
+  <div class="quiz-box reveal" id="quiz-box"></div>
+</section>
+
+<footer>
+  <p class="sign">Obrigado pela visita. Leia devagar: poesia se constrói pedra a pedra.</p>
+  <div class="meta">
+    <span>João Cabral de Melo Neto</span>
+    <span>Recife 1920 · Rio de Janeiro 1999</span>
+  </div>
+</footer>
+
+<script>
+const QUESTIONS = [
+  {
+    question: "Em que cidade eu nasci?",
+    options: ["Olinda", "Recife", "Natal", "Salvador"],
+    answer: 1,
+    explanation: "Nasci no Recife, em 1920, e passei a infância nos engenhos da família."
+  },
+  {
+    question: "Qual destas obras é um \"auto de Natal pernambucano\" que ganhou música de Chico Buarque?",
+    options: ["O Cão sem Plumas", "A Educação pela Pedra", "Morte e Vida Severina", "Quaderna"],
+    answer: 2,
+    explanation: "Morte e Vida Severina foi montada pelo TUCA em 1965, com música de Chico Buarque."
+  },
+  {
+    question: "Que carreira eu segui paralelamente à poesia?",
+    options: ["Medicina", "Engenharia", "Jornalismo", "Diplomacia"],
+    answer: 3,
+    explanation: "Entrei para o Itamaraty em 1945 e vivi boa parte da vida fora do Brasil."
+  },
+  {
+    question: "Qual rio é protagonista de O Cão sem Plumas e de O Rio?",
+    options: ["Capibaribe", "São Francisco", "Beberibe", "Parnaíba"],
+    answer: 0,
+    explanation: "O Capibaribe, que corta o Recife, é o rio da minha poesia."
+  },
+  {
+    question: "Que prêmio literário recebi em 1990?",
+    options: ["Prêmio Nobel", "Prêmio Camões", "Prêmio Cervantes", "Prêmio Jabuti de Romance"],
+    answer: 1,
+    explanation: "Recebi o Prêmio Camões em 1990 e, dois anos depois, o Neustadt."
+  }
+];
+
+const quizBox = document.getElementById("quiz-box");
+let currentIndex = 0;
+let score = 0;
+
+function renderQuestion() {
+  const item = QUESTIONS[currentIndex];
+  const progress = (currentIndex / QUESTIONS.length) * 100;
+  quizBox.innerHTML = `
+    <div class="quiz-progress"><div style="width:${progress}%"></div></div>
+    <p class="quiz-step">Pergunta ${currentIndex + 1} de ${QUESTIONS.length}</p>
+    <p class="quiz-question">${item.question}</p>
+    <div class="options">${item.options.map((option, i) => `<button data-index="${i}">${option}</button>`).join("")}</div>
+    <p class="feedback" aria-live="polite"></p>
+    <button class="quiz-next">${currentIndex === QUESTIONS.length - 1 ? "Ver resultado" : "Próxima"}</button>
+  `;
+  quizBox.querySelectorAll(".options button").forEach(button => {
+    button.addEventListener("click", () => selectOption(Number(button.dataset.index)));
+  });
+  quizBox.querySelector(".quiz-next").addEventListener("click", goToNext);
+}
+
+function selectOption(selectedIndex) {
+  const item = QUESTIONS[currentIndex];
+  const buttons = quizBox.querySelectorAll(".options button");
+  buttons.forEach(button => { button.disabled = true; });
+  buttons[item.answer].classList.add("correct");
+  const isCorrect = selectedIndex === item.answer;
+  if (isCorrect) score++;
+  if (!isCorrect) buttons[selectedIndex].classList.add("wrong");
+  quizBox.querySelector(".feedback").textContent = (isCorrect ? "Certo. " : "Não foi dessa vez. ") + item.explanation;
+  quizBox.querySelector(".quiz-next").style.visibility = "visible";
+}
+
+function goToNext() {
+  currentIndex++;
+  if (currentIndex < QUESTIONS.length) return renderQuestion();
+  renderResult();
+}
+
+function renderResult() {
+  const messages = [
+    "Ainda há muita pedra para conhecer. Comece por Morte e Vida Severina.",
+    "Ainda há muita pedra para conhecer. Comece por Morte e Vida Severina.",
+    "Um bom começo. Que tal ler A Educação pela Pedra?",
+    "Você já anda pelas margens do Capibaribe.",
+    "Leitor atento. Quase um engenheiro do verso.",
+    "Perfeito. Você me conhece como poucos."
+  ];
+  quizBox.innerHTML = `
+    <div class="quiz-progress"><div style="width:100%"></div></div>
+    <div class="quiz-result">
+      <div class="score">${score}/${QUESTIONS.length}</div>
+      <p>${messages[score]}</p>
+      <button class="quiz-next" style="visibility:visible">Jogar de novo</button>
+    </div>
+  `;
+  quizBox.querySelector(".quiz-next").addEventListener("click", () => {
+    currentIndex = 0;
+    score = 0;
+    renderQuestion();
+  });
+}
+
+document.querySelectorAll(".filters button").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".filters button").forEach(b => b.classList.remove("active"));
+    button.classList.add("active");
+    const filter = button.dataset.filter;
+    document.querySelectorAll(".book").forEach(book => {
+      book.classList.toggle("hidden", filter !== "all" && book.dataset.tag !== filter);
+    });
+  });
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add("visible");
+    observer.unobserve(entry.target);
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
+
+renderQuestion();
+</script>
+</body>
+</html>
